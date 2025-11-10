@@ -1,0 +1,602 @@
+/*
+ * Tema Gelap dan Terang Modern (Diperbaiki)
+ * Mengganti nilai dari CSS asli Anda agar kompatibel dengan tema terang/gelap
+ */
+
+/* ====== Global: Variabel Default (Gelap) ====== */
+:root {
+    /* Warna Utama */
+    --primary-color: #4ade80;
+    /* Hijau neon/cerah untuk Web3 */
+    --primary-hover: #16a34a;
+    --danger-color: #f87171;
+    /* Merah lembut */
+    --danger-hover: #ef4444;
+    --blue-color: #3b82f6;
+    --blue-hover: #2563eb;
+    --archive-color: #64748b;
+    --archive-hover: #475569;
+
+    /* Tema Gelap (Default) */
+    --background: #0f172a;
+    /* Biru gelap/slate - latar belakang utama */
+    --text-dark: #f1f5f9;
+    /* Teks sangat terang untuk kontras */
+    --text-light: #94a3b8;
+    /* Teks sekunder/abu-abu lembut */
+    --card-bg: #1e293b;
+    /* Kartu gelap - kontras dengan background */
+    --note-item-bg: #334155;
+    /* Sedikit lebih gelap dari card-bg */
+    --note-item-hover-bg: #3f516a;
+    /* Warna hover sedikit berbeda */
+    --input-bg: #0f172a;
+    /* Latar belakang input sangat gelap */
+    --input-border: #475569;
+    --note-body-color: #cbd5e1;
+    /* Warna teks isi yang nyaman dibaca */
+    --border-color: #334155;
+    /* Garis tepi tipis untuk kartu/detail */
+    --detail-border-dash: #475569;
+    /* Garis putus-putus detail */
+    --btn-text-color: var(--background);
+    /* Teks gelap di tombol terang */
+
+    --border-radius: 12px;
+    --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -4px rgba(0, 0, 0, 0.3);
+}
+
+/* ====== Tema Terang (Override) ====== */
+body[data-theme="light"] {
+    /* Override Warna Tema */
+    --background: #ffffff;
+    --text-dark: #1f2937;
+    /* Teks gelap */
+    --text-light: #6b7280;
+    /* Teks sekunder abu-abu */
+    --card-bg: #f8f9fa;
+    /* Kartu sangat terang */
+    --note-item-bg: #e5e7eb;
+    /* Lebih gelap sedikit dari card-bg */
+    --note-item-hover-bg: #d1d5db;
+    --input-bg: #ffffff;
+    /* Latar belakang input putih */
+    --input-border: #d1d5db;
+    --note-body-color: #374151;
+    /* Warna teks isi gelap */
+    --border-color: #e5e7eb;
+    --detail-border-dash: #d1d5db;
+    --btn-text-color: #ffffff;
+    /* Teks putih untuk tombol default */
+    --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+}
+
+/* Pastikan bayangan note item tetap terlihat saat hover di tema terang */
+body[data-theme="light"] .note-item:hover {
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* ====== Body & Container ====== */
+body {
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: var(--background);
+    color: var(--text-dark);
+    line-height: 1.6;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.container {
+    max-width: 1024px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* Hapus blok ini karena sudah dihandle oleh :root dan body[data-theme="light"] */
+/*
+body[data-theme="dark"] {
+    --background: #0f172a;
+    --text-dark: #f1f5f9;
+    --card-bg: #1e293b;
+}
+*/
+
+
+/* ====== Header ====== */
+h1, h2, h3 {
+    color: var(--text-dark);
+    /* Menggunakan variabel */
+    margin-bottom: 12px;
+    font-weight: 700;
+}
+
+/* ====== Note Section ====== */
+.note-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 32px;
+    margin-top: 30px;
+}
+
+.note-column {
+    background: var(--card-bg);
+    /* Menggunakan variabel */
+    border-radius: var(--border-radius);
+    padding: 24px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border-color);
+    /* Menggunakan variabel */
+}
+
+.note-column h2 {
+    font-size: 20px;
+    text-align: left;
+    margin-bottom: 20px;
+    color: var(--primary-color);
+    font-weight: 600;
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 8px;
+}
+
+/* ====== Note Card ====== */
+.note-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.note-item {
+    background-color: var(--note-item-bg);
+    /* MENGGUNAKAN VARIABEL */
+    border-radius: 10px;
+    padding: 18px;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 220px;
+    overflow: hidden;
+    border-left: 4px solid var(--primary-color);
+}
+
+.note-item:hover {
+    transform: translateY(-4px);
+    /* Bayangan akan disesuaikan oleh body[data-theme="light"] di atas */
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.4);
+    background-color: var(--note-item-hover-bg);
+    /* MENGGUNAKAN VARIABEL */
+}
+
+.note-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--text-dark);
+    /* Menggunakan variabel */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.note-date {
+    font-size: 14px;
+    color: var(--text-light);
+    /* Menggunakan variabel */
+    margin-bottom: 12px;
+}
+
+.note-body {
+    font-size: 15px;
+    color: var(--note-body-color);
+    /* MENGGUNAKAN VARIABEL */
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    text-overflow: ellipsis;
+}
+
+/* ====== Buttons ====== */
+.note-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.btn {
+    background-color: var(--primary-color);
+    color: var(--btn-text-color);
+    /* MENGGUNAKAN VARIABEL */
+    border: none;
+    border-radius: 6px;
+    padding: 10px 16px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.btn:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Variasi Tombol (Menggunakan variabel baru) */
+.btn-detail {
+    background-color: var(--blue-color);
+}
+
+.btn-detail:hover {
+    background-color: var(--blue-hover);
+}
+
+.btn-archive {
+    background-color: var(--archive-color);
+}
+
+.btn-archive:hover {
+    background-color: var(--archive-hover);
+}
+
+.btn-delete {
+    background-color: var(--danger-color);
+}
+
+.btn-delete:hover {
+    background-color: var(--danger-hover);
+}
+
+/* ====== Note Form (NewNotePage) ====== */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background: var(--card-bg);
+    /* Menggunakan variabel */
+    padding: 30px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border-color);
+    /* Menggunakan variabel */
+}
+
+input[type="text"],
+textarea {
+    background-color: var(--input-bg);
+    /* MENGGUNAKAN VARIABEL */
+    color: var(--text-dark);
+    /* Menggunakan variabel */
+    border: 1px solid var(--input-border);
+    /* MENGGUNAKAN VARIABEL */
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 16px;
+    font-family: inherit;
+    resize: none;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input[type="text"]:focus,
+textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.3);
+}
+
+textarea {
+    height: 180px;
+}
+
+button[type="submit"] {
+    align-self: flex-end;
+}
+
+/* ====== Not Found Page ====== */
+.not-found {
+    text-align: center;
+    margin-top: 100px;
+    color: var(--text-light);
+    /* Menggunakan variabel */
+}
+
+.not-found h2 {
+    font-size: 40px;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.not-found p {
+    font-size: 18px;
+    color: var(--text-light);
+    /* Menggunakan variabel */
+}
+
+/* ====== Detail Page ====== */
+.note-detail {
+    background: var(--card-bg);
+    /* Menggunakan variabel */
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-md);
+    padding: 40px;
+    max-width: 800px;
+    margin: 40px auto;
+    line-height: 1.8;
+    border: 1px solid var(--border-color);
+    /* MENGGUNAKAN VARIABEL */
+    transition: all 0.3s ease;
+}
+
+.note-detail-title {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--text-dark);
+    /* Menggunakan variabel */
+    margin-bottom: 10px;
+    word-wrap: break-word;
+}
+
+.note-detail-date {
+    font-size: 15px;
+    color: var(--text-light);
+    /* Menggunakan variabel */
+    margin-bottom: 25px;
+    border-bottom: 1px dashed var(--detail-border-dash);
+    /* MENGGUNAKAN VARIABEL */
+    padding-bottom: 10px;
+}
+
+.note-detail-body {
+    font-size: 17px;
+    color: var(--note-body-color);
+    /* MENGGUNAKAN VARIABEL */
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    line-height: 1.7;
+}
+
+.note-detail p {
+    margin: 0 0 1em 0;
+}
+
+.note-detail:hover {
+    /* Bayangan akan disesuaikan oleh body[data-theme="light"] di atas */
+    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.5);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container {
+        margin: 20px auto;
+    }
+
+    .note-section {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .note-detail {
+        padding: 25px;
+        margin: 20px auto;
+    }
+
+    .note-detail-title {
+        font-size: 24px;
+    }
+
+    .note-detail-body {
+        font-size: 16px;
+    }
+}
+
+/* ====== Header Top (Title + Add Button) ====== */
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+    /* MENGGUNAKAN VARIABEL */
+}
+
+/* Ubah note-section agar vertikal */
+.note-section-vertical {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Aturan untuk menghilangkan background form/column di dalam note-section-vertical jika ada */
+.note-section-vertical .note-column {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.button-group {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-add {
+    background-color: var(--primary-color);
+}
+
+.btn-add:hover {
+    background-color: var(--primary-hover);
+}
+
+/* Menggunakan variabel yang sudah didefinisikan */
+.btn-archive {
+    background-color: var(--archive-color);
+}
+
+.btn-archive:hover {
+    background-color: var(--archive-hover);
+}
+
+/* ====== AUTHENTICATION PAGES (Login/Register) ====== */
+
+.auth-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 80vh;
+    /* Agar berada di tengah layar */
+    padding: 20px;
+}
+
+.auth-container h1 {
+    font-size: 32px;
+    margin-bottom: 25px;
+    color: var(--primary-color);
+    /* Judul dengan warna primer */
+    font-weight: 800;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    background: var(--card-bg);
+    /* Latar belakang dari variabel kartu */
+    padding: 35px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border-color);
+    /* Garis tepi tema */
+    width: 100%;
+    max-width: 400px;
+    /* Lebar formulir maksimal */
+    transition: all 0.3s ease;
+}
+
+/* Menggunakan gaya input dan textarea yang sudah ada */
+.auth-form input[type="text"],
+.auth-form input[type="email"],
+.auth-form input[type="password"] {
+    /* Menggunakan kembali styling dari input di Note Form */
+    background-color: var(--input-bg);
+    color: var(--text-dark);
+    border: 1px solid var(--input-border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 16px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.auth-form input[type="text"]:focus,
+.auth-form input[type="email"]:focus,
+.auth-form input[type="password"]:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.3);
+}
+
+/* Tombol Submit */
+.auth-form button[type="submit"] {
+    /* Styling tombol Login/Register (mirip dengan .btn) */
+    background-color: var(--primary-color);
+    color: var(--btn-text-color);
+    border: none;
+    border-radius: 8px;
+    padding: 12px 16px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 700;
+    transition: all 0.2s ease;
+    margin-top: 10px;
+    box-shadow: var(--shadow-sm);
+}
+
+.auth-form button[type="submit"]:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Pesan Error/Sukses */
+.auth-container p[style*="color: red"],
+.auth-container p[style*="color: green"] {
+    padding: 10px 15px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    font-weight: 600;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+.auth-container p[style*="color: red"] {
+    background-color: var(--danger-color);
+    color: white !important;
+    /* Gunakan warna putih untuk kontras yang baik */
+}
+
+.auth-container p[style*="color: green"] {
+    background-color: var(--primary-color);
+    color: var(--background) !important;
+    /* Gunakan warna background (gelap/terang) */
+}
+
+/* Teks Footer (Link ke Register/Login) */
+.auth-footer {
+    margin-top: 20px;
+    font-size: 15px;
+    color: var(--text-light);
+    /* Teks sekunder */
+}
+
+.auth-footer a {
+    color: var(--primary-color);
+    /* Link dengan warna primer */
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.auth-footer a:hover {
+    color: var(--primary-hover);
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+    .auth-form {
+        max-width: 90%;
+        padding: 25px;
+    }
+
+    .auth-container h1 {
+        font-size: 28px;
+    }
+}
+
+.btn-language {
+    background-color: #facc15;
+    /* kuning cerah */
+    color: #0f172a;
+}
+
+.btn-language:hover {
+    background-color: #eab308;
+}
